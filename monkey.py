@@ -9,11 +9,11 @@ from datetime import datetime, timedelta
 default_settings = {
     "isTransparent": 1, # 是否透明 1: 是 0: 否
     "isNightMode": 0, # 是否夜班模式 1: 是 0: 否
-    "isShowPriceNote": 0, # 是否显示薪资提示词: 是 0: 否
+    "isShowPriceNote": 1, # 是否显示薪资提示词: 是 0: 否
     "Separator": " | ", # 分隔符
-    "OffWorkNote": "", # 下班提示词
-    "WorkPercentageNote": "", # 已上班百分比提示词
-    "PriceNote": "", # 薪资提示词
+    "OffWorkNote": "距离下班还有", # 下班提示词
+    "WorkPercentageNote": "已经上班", # 已上班百分比提示词
+    "PriceNote": "赚米¥", # 薪资提示词
     "backgroundColor": "#383838", # 背景颜色
     "textColor": "white", # 文字颜色
     "OffWorkDecimal": 0, # 下班提示词保留小数点
@@ -35,7 +35,7 @@ def load_settings():
     global settings
     config = configparser.ConfigParser()
     if os.path.exists(config_file):
-        config.read(config_file)
+        config.read(config_file, encoding="utf-8")
         for key in settings:
             if config.has_option("Settings", key):
                 if key in ["isTransparent", "isNightMode", "isShowPriceNote", "OffWorkDecimal", "WorkPercentageDecimal", "PriceDecimal", "MoneyMoney", "refreshInterval"]:
@@ -49,7 +49,7 @@ def load_settings():
 def save_settings():
     config = configparser.ConfigParser()
     config["Settings"] = {k: str(v) for k, v in settings.items()}
-    with open(config_file, "w") as configfile:
+    with open(config_file, "w", encoding="utf-8") as configfile:
         config.write(configfile)
 
 # 启动器界面
