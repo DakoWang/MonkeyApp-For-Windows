@@ -1,0 +1,25 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio and JetBrains user settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Rider and ReSharper
+_ReSharper*/
+*.resharper
+
+# .NET tooling
+TestResults/
+artifacts/
+*.nupkg
+*.snupkg
+
+# OS files
+Thumbs.db
+Desktop.ini
